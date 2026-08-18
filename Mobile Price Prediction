@@ -1,0 +1,60 @@
+import pandas as pd
+import matplotlib.pyplot as plt
+import seaborn as sns
+# Load the dataset
+df = pd.read_csv('/content/train (2).csv')
+
+# Display the first 5 rows of the dataset
+print("\nFirst 5 rows of the dataset:")
+print(df.head())
+
+# Display information about the dataset (columns, data types, non-null values)
+print("\nDataset Info:")
+df.info()
+
+# Display descriptive statistics for numerical columns
+print("\nDescriptive Statistics:")
+print(df.describe())
+
+# Check for missing values
+print("\nMissing Values per column:")
+print(df.isnull().sum())
+
+# Calculate the correlation matrix
+corr_matrix = df.corr()
+
+# Plotting the heatmap with a 'Reds' colormap, emphasizing values from 0.6 to 1.0
+plt.figure(figsize=(20, 15))
+sns.heatmap(corr_matrix, annot=False, cmap='Reds', fmt='.2f', linewidths=.5, vmin=0.6)
+plt.title('Correlation Heatmap of Numerical Features (Positive Correlations Highlighted)')
+plt.show()
+
+# Create a histogram for 'battery_power'
+plt.figure(figsize=(8, 6))
+sns.histplot(df['battery_power'], kde=True, bins=30)
+plt.title('Distribution of Battery Power')
+plt.xlabel('Battery Power')
+plt.ylabel('Frequency')
+plt.show()
+
+plt.figure(figsize=(8, 6))
+sns.boxplot(x='price_range', y='battery_power', data=df, palette='Blues', hue='price_range', legend=False)
+plt.title('Battery Power vs. Price Range')
+plt.xlabel('Price Range')
+plt.ylabel('Battery Power')
+plt.show()
+
+plt.figure(figsize=(8, 6))
+sns.boxplot(x='price_range', y='ram', data=df, palette='Blues', hue='price_range', legend=False)
+plt.title('RAM vs. Price Range')
+plt.xlabel('Price Range')
+plt.ylabel('RAM')
+plt.show()
+
+# Create a histogram for 'talk_time'
+plt.figure(figsize=(8, 6))
+sns.histplot(df['talk_time'], kde=True, bins=30)
+plt.title('Distribution of Talk Time')
+plt.xlabel('Talk Time')
+plt.ylabel('Frequency')
+plt.show()
